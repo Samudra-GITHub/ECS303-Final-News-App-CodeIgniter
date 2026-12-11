@@ -1,0 +1,198 @@
+/* ==========================================================================
+   THE MERIDIAN — Admin Dashboard Styles
+   Clean, authoritative editorial workspace interface.
+   ========================================================================== */
+
+body.admin {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: var(--sans);
+    min-height: 100vh;
+}
+
+/* Admin Top Bar */
+.admin-bar {
+    background-color: #0f172a;
+    border-bottom: 1px solid #1e293b;
+    padding: 0.75rem 0;
+}
+
+.admin-bar .navbar-brand {
+    color: #ffffff;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+}
+
+.admin-bar .navbar-brand small {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: var(--accent);
+    color: #ffffff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+}
+
+.admin-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.admin-link {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    border-radius: 3px;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.admin-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.admin-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Page Header */
+.admin h1 {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 1.85rem;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+/* Stat Cards */
+.admin-stats-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.admin-stats-card .stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin-bottom: 0.35rem;
+}
+
+.admin-stats-card .stat-value {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1;
+}
+
+/* Data Tables */
+.admin .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.admin table td, .admin table th {
+    vertical-align: middle;
+    font-size: 0.88rem;
+    padding: 0.85rem 1rem;
+    border-color: #f1f5f9;
+}
+
+.admin table th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    background-color: #f8fafc;
+}
+
+.admin .table-title {
+    font-weight: 600;
+    color: #0f172a;
+    min-width: 14rem;
+}
+
+.admin .actions {
+    white-space: nowrap;
+}
+
+.admin .actions .btn {
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.3rem 0.6rem;
+}
+
+.admin .actions .btn-outline-secondary {
+    min-width: 5.4rem;
+}
+
+/* Forms */
+.admin .form-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #334155;
+    margin-bottom: 0.4rem;
+}
+
+.admin .form-control, .admin .form-select {
+    border-radius: 3px;
+    border-color: #cbd5e1;
+    font-size: 0.92rem;
+    padding: 0.55rem 0.8rem;
+}
+
+.admin .form-control:focus, .admin .form-select:focus {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 1px #0f172a;
+}
+
+.admin .btn-dark {
+    background-color: #0f172a;
+    border-color: #0f172a;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.55rem 1.25rem;
+}
+
+.admin .btn-dark:hover {
+    background-color: #1e293b;
+    border-color: #1e293b;
+}
+
+/* Responsive Table Adjustments */
+@media (max-width: 767.98px) {
+    .admin .actions {
+        white-space: normal;
+        min-width: 6rem;
+    }
+    .admin .actions form {
+        display: block !important;
+    }
+    .admin .actions .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+}

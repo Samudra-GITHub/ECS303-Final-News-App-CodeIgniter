@@ -1,0 +1,45 @@
+# Composer dependencies
+/vendor/
+
+# Environment and Credentials
+.env
+.env.*
+!.env.example
+includes/config.local.php
+
+# Database Dumps and Backups
+*.sql
+*.sql.gz
+
+# CodeIgniter 4 Writable Files
+/writable/cache/*
+!/writable/cache/index.html
+!/writable/cache/.gitkeep
+/writable/debugbar/*
+!/writable/debugbar/index.html
+!/writable/debugbar/.gitkeep
+/writable/logs/*
+!/writable/logs/index.html
+!/writable/logs/.gitkeep
+/writable/session/*
+!/writable/session/index.html
+!/writable/session/.gitkeep
+/writable/uploads/*
+!/writable/uploads/index.html
+!/writable/uploads/.gitkeep
+
+# Uploaded Files
+/public/uploads/*
+!/public/uploads/.htaccess
+!/public/uploads/index.html
+
+# Operating System and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Database export included for submission
+!/database/news_app.sql
+
+.env

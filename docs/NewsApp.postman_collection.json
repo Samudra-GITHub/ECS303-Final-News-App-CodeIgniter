@@ -1,0 +1,43 @@
+{
+  "info": { "name": "The Meridian API v1", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "base", "value": "http://localhost:8080/api/v1" },
+    { "key": "email", "value": "admin@meridian.test" },
+    { "key": "password", "value": "" },
+    { "key": "token", "value": "" },
+    { "key": "slug", "value": "" },
+    { "key": "id", "value": "" }
+  ],
+  "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+  "item": [
+    { "name": "Login (saves token)",
+      "event": [ { "listen": "test", "script": { "exec": ["pm.collectionVariables.set('token', pm.response.json().token);"] } } ],
+      "request": { "method": "POST", "auth": { "type": "noauth" }, "url": "{{base}}/login",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"email\": \"{{email}}\", \"password\": \"{{password}}\"}" } } },
+    { "name": "List articles (saves slug)",
+      "event": [ { "listen": "test", "script": { "exec": ["pm.collectionVariables.set('slug', pm.response.json().data[0].slug);"] } } ],
+      "request": { "method": "GET", "url": "{{base}}/articles?page=1" } },
+    { "name": "Filter by category and search", "request": { "method": "GET", "url": "{{base}}/articles?category=technology&q=the" } },
+    { "name": "Article by slug", "request": { "method": "GET", "url": "{{base}}/articles/{{slug}}" } },
+    { "name": "Categories", "request": { "method": "GET", "url": "{{base}}/categories" } },
+    { "name": "Comments of article", "request": { "method": "GET", "url": "{{base}}/articles/{{slug}}/comments" } },
+    { "name": "Post comment", "request": { "method": "POST", "url": "{{base}}/articles/{{slug}}/comments",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"comment\": \"Sent from Postman\"}" } } },
+    { "name": "Create article (saves id)",
+      "event": [ { "listen": "test", "script": { "exec": ["pm.collectionVariables.set('id', pm.response.json().data.id);"] } } ],
+      "request": { "method": "POST", "url": "{{base}}/articles",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"title\": \"Postman story\", \"category_id\": 1, \"summary\": \"A summary written in Postman.\", \"body\": \"The full text of the story written in Postman.\", \"status\": \"draft\"}" } } },
+    { "name": "Update article", "request": { "method": "PUT", "url": "{{base}}/articles/{{id}}",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"title\": \"Postman story, edited\"}" } } },
+    { "name": "Delete article", "request": { "method": "DELETE", "url": "{{base}}/articles/{{id}}" } },
+    { "name": "Error: create without token (401)", "request": { "method": "POST", "auth": { "type": "noauth" }, "url": "{{base}}/articles" } },
+    { "name": "Error: invalid article (400)", "request": { "method": "POST", "url": "{{base}}/articles",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"title\": \"x\"}" } } },
+    { "name": "Logout", "request": { "method": "POST", "url": "{{base}}/logout" } }
+  ]
+}
